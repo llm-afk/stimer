@@ -10,7 +10,6 @@ typedef void(*task_cb_t)(void);
 typedef struct{
     task_cb_t task_cb;
     uint16_t period_ticks;
-    uint16_t delay_ticks;
     uint16_t remaining_period_ticks;
     uint16_t remaining_delay_ticks;
 }task_t;
@@ -19,7 +18,7 @@ typedef struct{
     task_t task[MAX_TASK_NUM];
     uint16_t registered_task_num;
     volatile uint32_t ticks_counter;
-    volatile uint32_t previous_ticks_counter;
+    uint32_t previous_ticks_counter;
 }stimer_t;
 
 void stimer_regster_task(uint16_t period_ticks, uint16_t delay_ticks, task_cb_t task_cb);

@@ -13,7 +13,6 @@ void stimer_regster_task(uint16_t period_ticks, uint16_t delay_ticks, task_cb_t 
     task_t *task_temp = &stimer.task[stimer.registered_task_num];
     task_temp->task_cb = task_cb;
     task_temp->period_ticks = period_ticks;
-    task_temp->delay_ticks = delay_ticks;
     task_temp->remaining_period_ticks = period_ticks;
     task_temp->remaining_delay_ticks = delay_ticks;
     stimer.registered_task_num++;
